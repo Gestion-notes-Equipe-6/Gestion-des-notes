@@ -31,3 +31,8 @@ def test_moyenne_ponderee():
 def test_moyenne_ponderee_longueurs_differentes():
     with pytest.raises(ValueError):
         moyenne([10, 15], [1, 2, 3])
+
+def test_mention_excellent():
+    assert mention(18) == "Excellent"
+    assert mention(19.5) == "Excellent"
+    assert mention(17.99) == "Très bien"
