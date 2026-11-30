@@ -9,3 +9,10 @@ def test_premier():
 def test_dernier():
     etudiants = {"Abena": [12, 14], "Carine": [16, 18], "Daouda": [9, 8]}
     assert classer(etudiants)[-1][1] == "Daouda"
+
+
+def test_ex_aequo_ordre_alphabetique():
+    etudiants = {"Bella": [13], "Abena": [13]}
+    resultat = classer(etudiants)
+    assert resultat[0][1] == "Abena"
+    assert resultat[1][1] == "Bella"
