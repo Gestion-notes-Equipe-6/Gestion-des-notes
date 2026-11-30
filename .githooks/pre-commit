@@ -1,0 +1,26 @@
+#!/bin/sh
+# Interdit les fichiers sensibles (.env, .pem, .key) et les fichiers > 5 Mo
+
+# 1. Vérification des fichiers sensibles
+fichiers_sensibles=$(git diff --cached --name-only | grep -E '(\.(env|pem|key)$|^.*\.env.*$)')
+if [ -n "$fichiers_sensibles" ]; then
+    echo "=========================================================="
+    echo "ERREUR: Tentative de commit de fichier(s) sensible(s) interdit(s) :"
+    echo "$fichiers_sensibles"
+    echo "=========================================================="
+    exit 1
+fi
+
+# 2. Vérification de la taille des fichiers (limite : 5 Mo = 5242880 octets)
+MAX_SIZE=5242880
+for file in $(git diff --cached --name-only --diff-filter=d); do
+    if [ -f "$file" ]; then
+        taille=$(wc -c < "$file" 2>/dev/null || stat -c%s "$file" 2>/dev/null)
+        if [ "$taille" -gt "$MAX_SIZE" ]; then
+            echo "=========================================================="
+            echo "ERREUR: Le fichier $file dépasse la taille limite de 5 Mo ($taille octets)."
+            echo "=========================================================="
+            exit 1
+        fi
+    fi
+done
