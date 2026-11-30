@@ -22,3 +22,12 @@ def test_admis():
 def test_moyenne_vide():
     with pytest.raises(ValueError):
         moyenne([])
+
+def test_moyenne_ponderee():
+    # Exemple : 10 (coeff 1) et 20 (coeff 2) -> (10 + 40) / 3 = 16.67
+    assert moyenne([10, 20], [1, 2]) == 16.67
+
+
+def test_moyenne_ponderee_longueurs_differentes():
+    with pytest.raises(ValueError):
+        moyenne([10, 15], [1, 2, 3])
