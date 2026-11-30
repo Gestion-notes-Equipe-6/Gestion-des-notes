@@ -1,0 +1,18 @@
+version: 2
+updates:
+  # Garde les actions épinglées par empreinte à jour (met aussi à jour le commentaire de version)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "develop"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(deps)"
+  # Dépendances Python (pyproject.toml)
+  - package-ecosystem: "pip"
+    directory: "/"
+    target-branch: "develop"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(deps)"
