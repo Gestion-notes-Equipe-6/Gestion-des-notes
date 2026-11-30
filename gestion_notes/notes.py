@@ -5,13 +5,13 @@ def moyenne(notes, coefficients=None):
     """Moyenne arithmétique ou pondérée d'une liste de notes sur 20."""
     if not notes:
         raise ValueError("La liste de notes ne peut pas être vide.")
-    
+
     if coefficients is not None:
         if len(notes) != len(coefficients):
             raise ValueError("Le nombre de notes et de coefficients doit être identique.")
         if sum(coefficients) == 0:
             raise ValueError("La somme des coefficients ne peut pas être nulle.")
-        total = sum(n * c for n, c in zip(notes, coefficients))
+        total = sum(n * c for n, c in zip(notes, coefficients, strict=True))
         return round(total / sum(coefficients), 2)
 
     return round(sum(notes) / len(notes), 2)
