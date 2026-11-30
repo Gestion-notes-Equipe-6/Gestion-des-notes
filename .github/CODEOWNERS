@@ -1,0 +1,22 @@
+# Relecteur par défaut : le chef de groupe
+*                          @LOGIN_valdes-hack
+
+# Logique métier (Ernest)
+/gestion_notes/notes.py    @LOGIN_MBARGA_ERNEST
+/tests/test_notes.py       @LOGIN_MBARGA_ERNEST
+
+# Interface CLI et statistiques (Ahmed)
+/gestion_notes/__main__.py @LOGIN_KOUOTOUMAYOU
+/gestion_notes/stats.py    @LOGIN_KOUOTOUMAYOU
+
+# Export JSON (Talla)
+/gestion_notes/export.py   @LOGIN_TALLA-AUSTIN
+/tests/test_export.py      @LOGIN_TALLA-AUSTIN
+
+# Gouvernance et documentation (Biyongo, relu par Talla)
+/CONTRIBUTING.md           @SAMAJC @LOGIN_TALLA-AUSTIN
+/.github/                  @SAMAJC @LOGIN_TALLA-AUSTIN
+/.githooks/                @SAMAJC @LOGIN_TALLA-AUSTIN
+
+# Workflows : Talla (cette ligne doit rester APRÈS /.github/)
+/.github/workflows/        @LOGIN_TALLA-AUSTIN
