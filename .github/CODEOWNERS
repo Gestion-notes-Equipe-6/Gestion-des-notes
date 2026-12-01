@@ -1,4 +1,22 @@
-* @valdes-hack @KOUOTOUMAYOU
-gestion_notes/notes.py @kiyotaka-sudo
-gestion_notes/__main__.py @KOUOTOUMAYOU
-.github/workflows/ @TALLA-AUSTIN
+# Relecteur par défaut : le chef de groupe
+*                          @valdes-hack
+
+# Logique métier (Ernest)
+/gestion_notes/notes.py    @kiyotaka-sudo
+/tests/test_notes.py       @kiyotaka-sudo
+
+# Interface CLI et statistiques (Ahmed)
+/gestion_notes/__main__.py @KOUOTOUMAYOU
+/gestion_notes/stats.py    @KOUOTOUMAYOU
+
+# Export JSON (Talla)
+/gestion_notes/export.py   @TALLA-AUSTIN
+/tests/test_export.py      @TALLA-AUSTIN
+
+# Gouvernance et documentation (Biyongo, relu par Talla)
+/CONTRIBUTING.md           @SAMAJC @TALLA-AUSTIN
+/.github/                  @SAMAJC @TALLA-AUSTIN
+/.githooks/                @SAMAJC @TALLA-AUSTIN
+
+# Workflows : Talla (cette ligne doit rester APRÈS /.github/)
+/.github/workflows/        @TALLA-AUSTIN
