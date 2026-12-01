@@ -1,0 +1,25 @@
+name: Bug
+description: Signaler un comportement incorrect
+labels: ["bug"]
+body:
+  - type: textarea
+    id: constat
+    attributes:
+      label: Constat
+      description: Que se passe-t-il ? Qu'attendiez-vous ?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduire
+    attributes:
+      label: Pour reproduire
+      description: Commandes et fichier d'entrée exacts.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version concernée
+      placeholder: "ex. v1.0.0"
+    validations:
+      required: true
