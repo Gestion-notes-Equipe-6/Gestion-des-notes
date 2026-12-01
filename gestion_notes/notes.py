@@ -9,6 +9,8 @@ def moyenne(notes, coefficients=None):
     if coefficients is not None:
         if len(notes) != len(coefficients):
             raise ValueError("Le nombre de notes et de coefficients doit être identique.")
+        if any(c < 0 for c in coefficients):
+            raise ValueError("Les coefficients doivent être positifs.")
         if sum(coefficients) == 0:
             raise ValueError("La somme des coefficients ne peut pas être nulle.")
         total = sum(n * c for n, c in zip(notes, coefficients, strict=True))
