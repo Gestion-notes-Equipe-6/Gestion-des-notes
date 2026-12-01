@@ -2,8 +2,8 @@
 *                          @valdes-hack
 
 # Logique métier (Ernest)
-/gestion_notes/notes.py    @MBARGA_ERNEST
-/tests/test_notes.py       @MBARGA_ERNEST
+/gestion_notes/notes.py    @kiyotaka-sudo
+/tests/test_notes.py       @kiyotaka-sudo
 
 # Interface CLI et statistiques (Ahmed)
 /gestion_notes/__main__.py @KOUOTOUMAYOU
