@@ -1,5 +1,6 @@
 """Ligne de commande : python -m gestion_notes donnees/exemple.csv"""
 import argparse
+import sys
 
 from .classement import classer
 from .export import exporter_csv, exporter_json
@@ -20,8 +21,14 @@ def main(argv=None):
         help="trier par moyenne (par défaut) ou par nom",
     )
     args = parser.parse_args(argv)
+    etudiants = {}
+    for nom, notes in lire_csv(args.fichier).items():
+        if not notes:
+            print(f"Avertissement : {nom} n'a aucune note et est ignoré.", file=sys.stderr)
+        else:
+            etudiants[nom] = notes
 
-    lignes = classer(lire_csv(args.fichier), par=args.tri)
+    lignes = classer(etudiants, par=args.tri)
     for rang, nom, moy in lignes:
         statut = "Admis" if admis(moy) else "Ajourné"
         print(f"{rang:>3}  {nom:<12} {moy:6.2f}  {mention(moy)}  {statut}")
