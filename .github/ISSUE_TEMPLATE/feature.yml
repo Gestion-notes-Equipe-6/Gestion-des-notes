@@ -1,0 +1,19 @@
+name: Fonctionnalité
+description: Proposer une nouvelle fonctionnalité
+labels: ["feature"]
+body:
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Besoin
+      description: Quel problème cette fonctionnalité résout-elle ?
+    validations:
+      required: true
+  - type: textarea
+    id: criteres
+    attributes:
+      label: Critères d'acceptation
+      description: Comment saura-t-on que c'est terminé ?
+      placeholder: "- [ ] ..."
+    validations:
+      required: true
